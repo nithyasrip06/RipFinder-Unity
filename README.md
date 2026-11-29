@@ -1,3 +1,15 @@
+## 2026 update: risk assessment
+
+This branch extends the original detection app with a risk assessment system.
+
+- A rule-based engine computes a risk level and score from the detection and the NOAA surf zone forecast.
+- A language model words the summary, recommendation and safety note. It does not compute the risk.
+- Only three detection values and the forecast text leave the headset. No camera imagery is sent.
+- A rip current counts as detected only when it appears in at least 3 of the last 5 inference frames.
+- The safety poster and forecast are hidden by default. Press [B] to show or hide them.
+
+The assessment code is in `Assets/PassthroughCameraApiSamples/RipDetection/AIAgent`. The sections below describe the original 2025 app and still apply, except that [B] no longer switches models.
+
 # RipFinder-Unity
 
 An Augmented Reality application built with **Unity** and **Meta Quest 3** to visualize rip current detection in real time. The system integrates a **YOLOv8 ONNX model** using **Unity Sentis** and overlays bounding boxes on the passthrough camera feed to enhance beach safety.
