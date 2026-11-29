@@ -1,3 +1,11 @@
+# RipFinder-Unity
+
+An Augmented Reality application built with **Unity** and **Meta Quest 3** to visualize rip current detection in real time. The system integrates a **YOLOv8 ONNX model** using **Unity Sentis** and overlays bounding boxes on the passthrough camera feed to enhance beach safety.
+
+> ⚠️ **Important**: This project has only been tested with **Unity `6000.0.47f1`**. Using other versions (e.g., Unity 2022.x) may cause compatibility issues with Meta APIs or Unity Sentis.
+
+---
+
 ## 2026 update: risk assessment
 
 This branch extends the original detection app with a risk assessment system.
@@ -9,12 +17,6 @@ This branch extends the original detection app with a risk assessment system.
 - The safety poster and forecast are hidden by default. Press [B] to show or hide them.
 
 The assessment code is in `Assets/PassthroughCameraApiSamples/RipDetection/AIAgent`. The sections below describe the original 2025 app and still apply, except that [B] no longer switches models.
-
-# RipFinder-Unity
-
-An Augmented Reality application built with **Unity** and **Meta Quest 3** to visualize rip current detection in real time. The system integrates a **YOLOv8 ONNX model** using **Unity Sentis** and overlays bounding boxes on the passthrough camera feed to enhance beach safety.
-
-> ⚠️ **Important**: This project has only been tested with **Unity `6000.0.47f1`**. Using other versions (e.g., Unity 2022.x) may cause compatibility issues with Meta APIs or Unity Sentis.
 
 ---
 
