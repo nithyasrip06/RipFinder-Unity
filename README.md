@@ -3,6 +3,7 @@
 An Augmented Reality application built with **Unity** and **Meta Quest 3** to visualize rip current detection in real time. The system integrates a **YOLOv8 ONNX model** using **Unity Sentis** and overlays bounding boxes on the passthrough camera feed to enhance beach safety.
 
 > **Latest work:** the risk assessment system is on the [`ai-agent-integration`](https://github.com/nithyasrip06/RipFinder-Unity/tree/ai-agent-integration) branch.
+
 > ⚠️ **Important**: This project has only been tested with **Unity `6000.0.47f1`**. Using other versions (e.g., Unity 2022.x) may cause compatibility issues with Meta APIs or Unity Sentis.
 
 ---
