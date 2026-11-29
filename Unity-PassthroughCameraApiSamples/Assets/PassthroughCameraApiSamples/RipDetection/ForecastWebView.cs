@@ -8,6 +8,7 @@ public class ForecastWebView : MonoBehaviour {
     public int left = 80, top = 160, right = 80, bottom = 240;
 
     void Start() {
+        // Loads hidden; the B button toggles it into view via Show(bool).
         StartCoroutine(InitWebView());
     }
 
@@ -26,7 +27,8 @@ public class ForecastWebView : MonoBehaviour {
         yield return new WaitForEndOfFrame();
 
         webView.SetMargins(left, top, right, bottom);
-        webView.SetVisibility(true);
+        // Start hidden; revealed by the B button (DetectionManager.TogglePosters).
+        webView.SetVisibility(false);
 
         // NOAA forecast in plain text format (easier to read in headset)
         string url = "https://forecast.weather.gov/product.php?site=LOX&issuedby=LOX&product=SRF&format=txt&version=1";

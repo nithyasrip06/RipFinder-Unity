@@ -1,2 +1,4 @@
 *.apk
 .DS_Store
+*.cpgz
+*_BurstDebugInformation_DoNotShip/

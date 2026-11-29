@@ -261,11 +261,13 @@ namespace PassthroughCameraSamples.MultiObjectDetection
         // has persisted across frames, and after the timed post-processing.
         private void OnPersistentRip()
         {
-            if (!posterDisplayed && ripCurrentPosterObject != null)
-            {
-                posterDisplayed = true;
-                StartCoroutine(ShowPosterWithDelay());
-            }
+            // Demo: safety poster hidden so it doesn't block detections.
+            // To restore, un-comment the block below.
+            // if (!posterDisplayed && ripCurrentPosterObject != null)
+            // {
+            //     posterDisplayed = true;
+            //     StartCoroutine(ShowPosterWithDelay());
+            // }
 
             if (Time.time - lastScreenshotTime <= screenshotCooldown)
             {
@@ -298,6 +300,16 @@ namespace PassthroughCameraSamples.MultiObjectDetection
             if (ripCurrentPosterObject != null)
             {
                 ripCurrentPosterObject.SetActive(true);
+            }
+        }
+
+
+        // Shows or hides the safety poster on demand (wired to the B button).
+        public void SetPosterVisible(bool visible)
+        {
+            if (ripCurrentPosterObject != null)
+            {
+                ripCurrentPosterObject.SetActive(visible);
             }
         }
 

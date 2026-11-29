@@ -90,6 +90,11 @@ public sealed class RipFinderDemoControls : MonoBehaviour
 
     private void Awake()
     {
+        // Demo: button panel disabled for a live-only view.
+        // To restore the buttons, remove the next two lines.
+        enabled = false;
+        return;
+
         if (agentClient == null) agentClient = FindFirstObjectByType<RipFinderAgentClient>();
         if (assessmentCoordinator == null) assessmentCoordinator = FindFirstObjectByType<RipFinderAssessmentCoordinator>();
         if (debugControls == null) debugControls = FindFirstObjectByType<RipFinderDebugControls>();

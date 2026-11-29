@@ -40,6 +40,10 @@ namespace PassthroughCameraSamples.MultiObjectDetection
         private ModelType currentModel = ModelType.Medium;
         private bool usingMedium = true;
 
+        // B button toggles the safety poster + NOAA forecast together.
+        private ForecastWebView m_forecastWebView;
+        private bool m_postersVisible = false;
+
         private bool m_isPaused = true;
         public bool IsPaused => m_isPaused;
         private List<GameObject> m_spwanedEntities = new();
@@ -70,6 +74,8 @@ namespace PassthroughCameraSamples.MultiObjectDetection
 
             m_runInference.SetModel(m_modelMedium, "YOLOv8-medium");
             m_uiMenuManager.UpdateLabelInformation();
+
+            m_forecastWebView = FindAnyObjectByType<ForecastWebView>();
         }
 
         private void ToggleModel()
@@ -93,6 +99,16 @@ namespace PassthroughCameraSamples.MultiObjectDetection
             m_uiMenuManager.UpdateLabelInformation();
         }
 
+        // B button: reveal or hide the safety poster and NOAA forecast together.
+        // (Model switching formerly on B is unused; call ToggleModel() to restore.)
+        private void TogglePosters()
+        {
+            m_postersVisible = !m_postersVisible;
+            if (m_uiInference != null) m_uiInference.SetPosterVisible(m_postersVisible);
+            if (m_forecastWebView != null) m_forecastWebView.Show(m_postersVisible);
+            Debug.Log($"[RipFinder] Posters visible: {m_postersVisible}");
+        }
+
         private void Update()
         {
             // Get the WebCamTexture CPU image
@@ -110,9 +126,9 @@ namespace PassthroughCameraSamples.MultiObjectDetection
             }
             else
             {
-                if ((OVRInput.GetDown(OVRInput.RawButton.B) || Input.GetKeyDown(KeyCode.B)) && !m_runInference.IsRunning())
+                if (OVRInput.GetDown(OVRInput.RawButton.B) || Input.GetKeyDown(KeyCode.B))
                 {
-                    ToggleModel();
+                    TogglePosters();
                 }
                 // A-button 3D markers are disabled: detections carry no real world
                 // position (WorldPos is a placeholder), and rips at a beach are
